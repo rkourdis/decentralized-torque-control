@@ -278,8 +278,7 @@
               </p>
 
               <p>
-                We use this capability to interpolate nonlinear torque controllers
-                between inference steps, by <strong>computing a first-order linearization and running <span class="nowrap">40&nbsp;kHz</span> on-board linear feedback</strong>.
+                We use this capability to interpolate nonlinear torque controllers by <strong>computing a first-order linearization and running <span class="nowrap">40&nbsp;kHz</span> on-board linear feedback</strong> between inference steps.
               </p>
             </div>
           </div>
@@ -308,8 +307,8 @@
         <h2 class="title is-3 has-text-centered">Experimental Results</h2>
         <div class="content has-text-justified results-intro">
           <p>
-            We evaluate torque controllers with and without <span class="nowrap">40&nbsp;kHz</span> interpolation for a 3D circular trajectory tracking task.
-            High-frequency linear feedback <strong>stabilizes stiff, otherwise unstable, torque controllers</strong> enabling their deployment.
+            We evaluate torque controllers on a 3D circular trajectory tracking task.
+            High-frequency linear feedback <strong>stabilizes stiff, otherwise unstable controllers</strong>, enabling safe hardware deployment.
           </p>
         </div>
 
@@ -324,8 +323,8 @@
               The controller is unstable above a certain gain, preventing safe deployment.
             </p>
             <p>
-              Linearizing the controller and performing
-              <strong>on-board linear feedback</strong> eliminates the instability and allows higher gains that achieve <strong>significantly better tracking performance</strong>.
+              Linearizing the closed-form controller and performing
+              <strong>on-board interpolation</strong> eliminates the instability and allows higher gains that achieve <strong>significantly better tracking performance</strong>.
             </p>
           </div>
 
@@ -365,18 +364,18 @@
 
           <div class="content has-text-justified experiment-desc">
             <p>
-              We train a neural network policy to perform the same circular tracking task by commanding torques:
+              We train a neural network policy on the same circular tracking task that produces torque commands:
             </p>
             <p class="math-display" aria-label="pi sub theta of tau given x and p star of t">
               &pi;<sub>&theta;</sub>(&tau;&nbsp;|&nbsp;<em>x</em>, <em>p</em><sup>*</sup>(<em>t</em>))
             </p>
             <p>
-              We use <strong>PPO</strong> in <strong>Isaac Lab</strong> and deploy <span class="math-inline">&pi;<sub>&theta;</sub></span> on Bolt at <strong class="nowrap">200&nbsp;Hz</strong>.
-              At each timestep, we linearly interpolate the policy by computing the <strong>Jacobian of the network</strong> with respect to the robot state,
-              yielding (<span class="math-inline"><strong>A</strong>, <em>b</em></span>), which we send to the motor drivers.
+              We train the policy with <strong>PPO</strong> in <strong>Isaac Lab</strong> and perform inference at <strong class="nowrap">200&nbsp;Hz</strong>.
+              When interpolating, we compute the <strong>Jacobian of the network</strong> with respect to the robot state,
+              yielding (<span class="math-inline"><strong>A</strong>, <em>b</em></span>) that we send to the motor drivers.
             </p>
             <p>
-              <strong>On-board feedback</strong> effectively stabilizes the policy, enabling <strong>effective sim-to-real transfer</strong>.
+              On-board linear feedback stabilizes the learned policy on hardware, enabling safe <strong>sim-to-real transfer</strong>.
             </p>
           </div>
 
