@@ -251,7 +251,7 @@
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered">Method &amp; Open-Source Hardware</h2>
 
-        <div class="columns is-vcentered is-variable is-6">
+        <div class="columns is-vcentered is-variable is-8">
           <div class="column is-7">
             <div class="content has-text-justified method-text">
               <p>
@@ -321,11 +321,11 @@
             <p>
               We deploy a <strong class="nowrap">500&nbsp;Hz</strong> instantaneous task-space inverse dynamics controller with varying tracking stiffness
               <span class="math-inline"><em>K<sub>p</sub></em></span>.
-              Above a certain gain, the controller is unstable, preventing safe deployment.
+              The controller is unstable above a certain gain, preventing safe deployment.
             </p>
             <p>
               Linearizing the controller and performing
-              <strong>on-board linear feedback</strong> virtually eliminates the instability and allows higher gains that achieve <strong>significantly better tracking performance</strong>.
+              <strong>on-board linear feedback</strong> eliminates the instability and allows higher gains that achieve <strong>significantly better tracking performance</strong>.
             </p>
           </div>
 
@@ -372,10 +372,10 @@
             </p>
             <p>
               We use <strong>PPO</strong> in <strong>Isaac Lab</strong> and deploy <span class="math-inline">&pi;<sub>&theta;</sub></span> on Bolt at <strong class="nowrap">200&nbsp;Hz</strong>.
-            </p>
-            <p>
               At each timestep, we linearly interpolate the policy by computing the <strong>Jacobian of the network</strong> with respect to the robot state,
               yielding (<span class="math-inline"><strong>A</strong>, <em>b</em></span>), which we send to the motor drivers.
+            </p>
+            <p>
               <strong>On-board feedback</strong> effectively stabilizes the policy, enabling <strong>effective sim-to-real transfer</strong>.
             </p>
           </div>
@@ -409,16 +409,14 @@
             <span class="copy-text">Copy</span>
           </button>
         </div>
-        <pre id="bibtex-code"><code>@inproceedings{kourdis2025very,
+        <pre id="bibtex-code"><code>@misc{kourdis2025hifreq,
   title={Very High Frequency Interpolation for Direct Torque Control},
   author={Kourdis, Rafael and St{\k{e}}pie{\'n}, Maciej and Manhes, J{\'e}r{\^o}me and Mansard, Nicolas and Tonneau, Steve and Sou{\`e}res, Philippe and Flayols, Thomas},
-  booktitle={CoRL 2025 Workshop on Open-Source Hardware in the Era of Robot Learning},
   year={2025},
-  note={Best Paper Award},
   eprint={2509.24175},
   archivePrefix={arXiv},
   primaryClass={cs.RO},
-  url={https://rkourdis.github.io/decentralized-torque-control/}
+  url={https://arxiv.org/abs/2509.24175},
 }</code></pre>
       </div>
     </section>

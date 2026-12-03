@@ -257,7 +257,7 @@ body {
 
 #abstract .content.has-text-justified {
   font-size: 1.22rem;
-  line-height: 1.82;
+  line-height: 1.75;
 }
 
 .content.has-text-justified p {
@@ -295,6 +295,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 2.25rem;
+  padding-left: 1rem;
 }
 
 .clean-figure {
@@ -306,7 +307,7 @@ body {
 }
 
 .method-img-diagram {
-  max-height: 490px;
+  max-height: 410px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -633,8 +634,12 @@ a:focus-visible {
     padding: 0.5rem 1rem 2.5rem;
   }
 
+  .method-figures {
+    padding-left: 0;
+  }
+
   .method-img-diagram {
-    max-height: 400px;
+    max-height: 340px;
   }
 
   .lightbox-modal {
