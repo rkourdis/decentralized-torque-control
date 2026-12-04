@@ -1,6 +1,6 @@
 # Very High Frequency Interpolation for Direct Torque Control
 
-Project webpage for **"Very High Frequency Interpolation for Direct Torque Control"** (*Best Paper Award*, CoRL 2025 Workshop on Open-Source Hardware in the Era of Robot Learning).
+Project webpage for **"Very High Frequency Interpolation for Direct Torque Control"** (*Best Poster Award*, CoRL 2025 Workshop on Open-Source Hardware in the Era of Robot Learning).
 
 - **Project Page:** https://rkourdis.github.io/decentralized-torque-control/
 - **Paper (arXiv):** https://arxiv.org/abs/2509.24175
